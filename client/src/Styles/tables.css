@@ -1,0 +1,279 @@
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+th {
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.7px;
+  color: #6c7363;
+  padding: 14px 12px;
+  background: #f5f4f0;
+  white-space: nowrap;
+}
+td {
+  padding: 17px 12px;
+  border-bottom: 1px solid #f0f0ea;
+  vertical-align: middle;
+}
+td strong {
+  font-weight: 500;
+}
+td small {
+  font-size: 11px;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+.clickable {
+  cursor: pointer;
+}
+.clickable:hover,
+.selected {
+  background: #f8f8f3;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 11px;
+  background: #dcece0;
+  color: #345b40;
+  padding: 4px 9px;
+  border-radius: 20px;
+}
+.badge.sand {
+  background: #eee2cc;
+  color: #756444;
+}
+.badge.red {
+  background: #fde7e2;
+  color: #bd3a35;
+  border-radius: 3px;
+}
+.badge.neutral {
+  background: #eeeee8;
+  color: #626a59;
+}
+.subtle {
+  font-size: 12px;
+  color: #777f6b;
+  line-height: 1.8;
+}
+.alert-panel {
+  border-color: #edddd3;
+}
+.alert-panel .panel-title {
+  margin-bottom: 11px;
+}
+.stock-alert {
+  background: #f6f4ef;
+  border-radius: 3px;
+  padding: 13px;
+  margin: 14px 0;
+}
+.stock-alert > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 5px;
+}
+.stock-alert strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+.stock-alert .badge {
+  font-size: 10px;
+  padding: 3px 5px;
+}
+.stock-alert small {
+  font-size: 11px;
+  margin: 5px 0;
+}
+.stock-alert button {
+  font-size: 11px;
+  display: flex;
+  margin-left: auto;
+  background: #e8e9e0;
+  padding: 5px 8px;
+}
+.rank-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #f2f1ed;
+}
+.rank-item:last-child {
+  border: 0;
+}
+.product-photo {
+  width: 44px;
+  height: 57px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: #eeece4;
+}
+.rank-item strong {
+  font-size: 12px;
+  font-weight: 500;
+  display: block;
+}
+.rank-item small {
+  font-size: 10px;
+  line-height: 1.7;
+}
+.rank-number {
+  margin-left: auto;
+  font-size: 11px;
+  color: #57705a;
+}
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 180px;
+}
+.product-cell small {
+  max-width: 180px;
+}
+.category-chip {
+  background: #f0efea;
+  padding: 4px 7px;
+  border-radius: 2px;
+  font-size: 12px;
+}
+.filter-bar {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: white;
+  border: 1px solid #efeee8;
+  border-radius: 5px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.filter-bar.inset {
+  border: none;
+  margin: 0;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 180px;
+  background: #f4f3ef;
+  padding: 0 10px;
+  color: #8b8e83;
+}
+.search-box input {
+  border: 0;
+  background: none;
+  font-size: 12px;
+  padding: 10px 0;
+  outline: none;
+}
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: #f4f3ef;
+  border-radius: 3px;
+  flex-wrap: wrap;
+}
+.tabs button {
+  font-size: 11px;
+  background: none;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+.tabs button.active {
+  background: #fff;
+  box-shadow: 0 1px 4px #253c2e0d;
+  color: #263f2e;
+}
+.filter-bar select {
+  width: auto;
+  max-width: 180px;
+  background: #f4f3ef;
+  border: 0;
+  font-size: 12px;
+}
+.table-panel {
+  padding: 0;
+  overflow: hidden;
+}
+.table-panel td {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.table-panel .product-photo {
+  width: 48px;
+  height: 61px;
+}
+.switch {
+  width: 32px;
+  height: 18px;
+  border-radius: 12px;
+  background: #deded8;
+  padding: 3px;
+  display: flex;
+  justify-content: flex-start;
+}
+.switch span {
+  width: 12px;
+  height: 12px;
+  border-radius: 100%;
+  background: white;
+  box-shadow: 0 1px 2px #0002;
+}
+.switch.on {
+  background: #294531;
+  justify-content: flex-end;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #777e6a;
+  padding: 18px 5px;
+}
+.pagination > div {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+.pagination button {
+  font-size: 11px;
+  padding: 7px 10px;
+}
+.table-panel .pagination {
+  padding: 18px;
+}
+.stock-bar {
+  width: 90px;
+  height: 3px;
+  background: #eeeee8;
+  margin-top: 8px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.stock-bar i {
+  display: block;
+  height: 100%;
+  background: #728975;
+}

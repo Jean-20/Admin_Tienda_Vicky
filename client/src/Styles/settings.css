@@ -1,0 +1,19 @@
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.settings-grid .subtle {
+  margin: 20px 0;
+}
+.connection-row {
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid #eeeee8;
+  font-size: 13px;
+}
+.connection-row strong {
+  font-weight: 500;
+}

@@ -1,0 +1,121 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700&display=swap");
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #24382b;
+  background: #f9f8f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 400;
+  font-size: 14px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #647f67;
+  outline-offset: 3px;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #8aa18e;
+  outline-offset: 1px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: Manrope, "DM Sans", sans-serif;
+  font-weight: 500;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid transparent;
+  background: #f0efeb;
+  color: #293d30;
+  border-radius: 4px;
+  padding: 10px 15px;
+  transition: background 0.15s;
+}
+button:hover {
+  background: #e8e8e1;
+}
+button.primary {
+  background: #253c2e;
+  color: white;
+  box-shadow: 0 2px 3px #20372815;
+}
+button.primary:hover {
+  background: #355540;
+}
+small {
+  display: block;
+  color: #777c70;
+  font-size: 12px;
+  line-height: 1.6;
+}
+input,
+select,
+textarea {
+  border: 1px solid #e7e7e0;
+  border-radius: 4px;
+  background: white;
+  padding: 11px 12px;
+  color: #273c2e;
+  width: 100%;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #94958e;
+}
+textarea {
+  resize: vertical;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 18px 0;
+  color: #565c51;
+  font-size: 13px;
+}
+svg {
+  flex-shrink: 0;
+}
+::selection {
+  background: #d2e5d6;
+}

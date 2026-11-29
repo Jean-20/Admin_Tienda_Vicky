@@ -1,0 +1,1 @@
+"""Tienda Vicky administration package."""

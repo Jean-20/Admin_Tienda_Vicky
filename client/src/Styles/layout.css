@@ -1,0 +1,241 @@
+.app-shell {
+  min-height: 100vh;
+}
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 215px;
+  background: #f2f1ed;
+  padding: 35px 20px 25px;
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+}
+.wordmark {
+  font-size: 29px;
+  font-weight: 550;
+  letter-spacing: -1.7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wordmark span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #807663;
+  font-weight: 400;
+}
+.admin-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+.sidebar nav {
+  display: grid;
+  gap: 6px;
+  margin-top: 34px;
+}
+.sidebar nav button {
+  justify-content: flex-start;
+  gap: 13px;
+  font-size: 14px;
+  padding: 12px 13px;
+  background: none;
+  color: #5f675e;
+}
+.sidebar nav button:hover {
+  background: #e6e8df;
+}
+.sidebar nav .nav-active {
+  background: #253c2e;
+  color: white;
+}
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 55px;
+}
+.system-status {
+  padding: 14px;
+  background: #eaeae3;
+  border-radius: 3px;
+}
+.system-status > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  gap: 5px;
+}
+.system-status .eyebrow {
+  font-size: 9px;
+}
+.system-status i,
+.legend i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #66816a;
+  margin-right: 4px;
+}
+.system-status small {
+  font-size: 11px;
+  margin-top: 7px;
+}
+.store-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: white;
+  border: 1px solid #e8e8e1;
+  margin-top: 16px;
+  padding: 11px 9px;
+  font-size: 12px;
+  border-radius: 3px;
+}
+.store-link svg:last-child {
+  margin-left: auto;
+}
+.sidebar-footer {
+  font-size: 10px;
+  text-align: center;
+  margin-top: 23px;
+  color: #989b90;
+}
+.workspace {
+  margin-left: 215px;
+}
+.topbar {
+  height: 71px;
+  display: flex;
+  align-items: center;
+  padding: 0 34px;
+  gap: 26px;
+  border-bottom: 1px solid #eeeee7;
+  background: #f9f8f5;
+}
+.global-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 0 10px;
+  border: 1px solid #efeee8;
+  width: 320px;
+  border-radius: 3px;
+  color: #7c8377;
+}
+.global-search input {
+  border: 0;
+  font-size: 12px;
+  padding: 11px 0;
+  min-width: 0;
+  outline: none;
+}
+.global-search kbd {
+  font-size: 10px;
+  background: #f3f2ee;
+  padding: 3px;
+  white-space: nowrap;
+}
+.location {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  align-items: center;
+  background: #f0efea;
+  padding: 5px 13px;
+  color: #646759;
+}
+.topbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.icon-button {
+  background: transparent;
+  padding: 7px;
+  min-width: 30px;
+}
+.notification {
+  position: relative;
+}
+.notification i {
+  position: absolute;
+  right: 7px;
+  top: 4px;
+  width: 5px;
+  height: 5px;
+  background: #36533e;
+  border-radius: 50%;
+}
+.profile {
+  text-align: right;
+}
+.profile strong {
+  font-size: 12px;
+  font-weight: 500;
+  display: block;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profile small {
+  font-size: 10px;
+}
+.avatar {
+  background: #21382a;
+  color: white;
+  padding: 8px;
+  border-radius: 10px;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  line-height: 1.5;
+  color: #807461;
+}
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 29px;
+}
+.page-heading h1 {
+  font-size: 32px;
+  letter-spacing: -1.2px;
+  line-height: 1.25;
+  margin: 7px 0;
+}
+.page-heading p {
+  color: #737b6c;
+  font-size: 13px;
+  max-width: 620px;
+  line-height: 1.7;
+}
+.heading-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.heading-actions button {
+  font-size: 12px;
+  padding: 11px 15px;
+}
+.date-chip {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 12px;
+  background: #f0efeb;
+  padding: 10px 15px;
+  border-radius: 4px;
+}
+main {
+  max-width: 1600px;
+  margin: auto;
+  padding: 28px 34px 20px;
+}
