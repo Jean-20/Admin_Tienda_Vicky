@@ -32,7 +32,7 @@ export default function LoginPage() {
       <div className="login-form">
         <div className="eyebrow">BIENVENIDA A TU ESPACIO</div>
         <h2>Todo empieza aquí.</h2>
-        <p>Ingresa con tu cuenta administradora de Tienda Vicky.</p>
+        <p>Ingresa con tu cuenta de administrador o almacenista de Tienda Vicky.</p>
         <form onSubmit={login}>
           <label>
             Correo electrónico

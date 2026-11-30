@@ -51,19 +51,19 @@ export default function App() {
             </div>
           )}
 
-          {section === "Dashboard" && <DashboardPage />}
+          {user.rol !== "almacenista" && section === "Dashboard" && <DashboardPage />}
 
-          {section === "Productos" && <ProductsPage />}
+          {user.rol !== "almacenista" && section === "Productos" && <ProductsPage />}
 
-          {section === "Inventario" && <InventoryPage />}
+          {(user.rol === "almacenista" || section === "Inventario") && <InventoryPage />}
 
-          {section === "Pedidos" && <OrdersPage />}
+          {user.rol !== "almacenista" && section === "Pedidos" && <OrdersPage />}
 
-          {section === "Usuarios" && <UsersPage />}
+          {user.rol !== "almacenista" && section === "Usuarios" && <UsersPage />}
 
-          {section === "Reportes" && <ReportsPage />}
+          {user.rol !== "almacenista" && section === "Reportes" && <ReportsPage />}
 
-          {section === "Configuración" && <SettingsPage />}
+          {user.rol !== "almacenista" && section === "Configuración" && <SettingsPage />}
           <footer className="page-footer">
             <span>VICKY · ADMINISTRACIÓN</span>
             <span>El cuidado está en los detalles.</span>
@@ -71,9 +71,9 @@ export default function App() {
         </main>
       </div>
 
-      {editor && <ProductEditor />}
-      {stockEdit && <StockEditor />}
-      {variantProduct && <VariantEditor />}
+      {user.rol !== "almacenista" && editor && <ProductEditor />}
+      {user.rol !== "almacenista" && stockEdit && <StockEditor />}
+      {user.rol !== "almacenista" && variantProduct && <VariantEditor />}
       {toast && (
         <div className="toast" role="status">
           <Icon name="check" />

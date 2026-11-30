@@ -41,6 +41,7 @@ export function useAdminState() {
       .then(async (u) => {
         const d = await api("/data");
         setUser(u);
+        setSection(u.rol === "almacenista" ? "Inventario" : "Dashboard");
         setData(d);
       })
       .catch(() => {})
@@ -62,8 +63,18 @@ export function useAdminState() {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, []);
+  useEffect(() => {
+    if (!user || demo) return;
+    let active = true;
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        api("/data").then((next) => { if (active) setData(next); }).catch(() => {});
+      }
+    }, 30000);
+    return () => { active = false; clearInterval(timer); };
+  }, [user, demo]);
   function go(name) {
-    setSection(name);
+    setSection(user?.rol === "almacenista" ? "Inventario" : name);
     setQuery("");
     setFilter("Todos");
     setCategory("Todas");
@@ -114,6 +125,7 @@ export function useAdminState() {
       const u = await api("/login", "POST", Object.fromEntries(form));
       const d = await api("/data");
       setUser(u);
+        setSection(u.rol === "almacenista" ? "Inventario" : "Dashboard");
       setData(d);
       setDemo(false);
     } catch (e) {

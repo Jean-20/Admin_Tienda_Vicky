@@ -108,6 +108,13 @@ export default function OrdersPage() {
                 </p>
               ))}
             </div>
+            <div className="order-box">
+              <div className="eyebrow">PAGOS REGISTRADOS</div>
+              {(selected.pagos || []).map((p) => <p key={p.id}>
+                {p.metodo === "tarjeta_prueba" || p.proveedor === "demo_seed" ? "Pago simulado · sin cobro real" : p.metodo} · {p.estado} · {money(p.monto)}
+              </p>)}
+              {!selected.pagos?.length && <p>Sin pagos registrados.</p>}
+            </div>
             <div className="eyebrow">PRENDAS EN EL PEDIDO</div>
             {selected.items.map((item, i) => (
               <div className="order-line" key={i}>

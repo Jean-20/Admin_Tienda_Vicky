@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, Request
-from app.api.dependencies import admin
+from app.api.dependencies import staff
 from app.db.connection import connection
 from app.db.queries import PRODUCT_SQL
 from app.core.config import STOREFRONT_URL
@@ -13,10 +13,18 @@ def health(request: Request):
     return {'ok': True, 'backend': 'Python', 'database': 'Neon'}
 
 @router.get('/data')
-def data(request: Request, user=Depends(admin)):
+def data(request: Request, user=Depends(staff)):
     with connection(request) as db:
         products = db.execute(PRODUCT_SQL).fetchall()
+        if user['rol'] == 'almacenista':
+            fields = ('id', 'nombre', 'categoria', 'id_categoria', 'imagen_url', 'activo', 'stock', 'variantes')
+            return dict(products=[{k: p[k] for k in fields} for p in products],
+                categories=db.execute('SELECT * FROM categoria ORDER BY nombre').fetchall(),
+                orders=[], users=[], sales=[], ranking=[], storefront=STOREFRONT_URL)
         orders = db.execute('''SELECT p.*,u.nombre cliente,u.correo,
+            coalesce((SELECT jsonb_agg(jsonb_build_object('id',pa.id,'metodo',pa.metodo,
+            'estado',pa.estado,'monto',pa.monto,'proveedor',pa.proveedor))
+            FROM pago pa WHERE pa.id_pedido=p.id),'[]') pagos,
             coalesce((SELECT jsonb_agg(jsonb_build_object('nombre',d.nombre_producto,'talla',d.talla,
             'color',d.color,'cantidad',d.cantidad,'precio',d.precio_unitario))
             FROM detalle_pedido d WHERE d.id_pedido=p.id),'[]') items

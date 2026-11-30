@@ -104,3 +104,77 @@ def test_order_requires_confirmed_payment_and_valid_transition(context):
     assert client.patch(f'/api/orders/{oid}', headers=ORIGIN, json={'estado':'enviado'}).status_code == 200
     assert client.patch(f'/api/orders/{oid}', headers=ORIGIN, json={'estado':'entregado'}).status_code == 200
     assert client.patch(f'/api/orders/{oid}', headers=ORIGIN, json={'estado':'enviado'}).status_code == 409
+
+def test_create_users_and_warehouse_permissions(context):
+    client, db, suffix, password, *_ = context
+    assert sign_in(context).status_code == 200
+    for role in ('admin', 'almacenista', 'cliente'):
+        result = client.post('/api/users', headers=ORIGIN, json={
+            'nombre': 'Nueva cuenta', 'correo': f'new-{role}-{suffix}@example.com',
+            'password': password, 'rol': role})
+        assert result.status_code == 201, result.text
+        assert 'password' not in result.json() and 'contrasena_hash' not in result.json()
+    result = client.post('/api/login', headers=ORIGIN, json={
+        'email': f'new-almacenista-{suffix}@example.com', 'password': password})
+    assert result.status_code == 200 and result.json()['rol'] == 'almacenista'
+    assert 'id' in result.json()
+    payload = client.get('/api/data').json()
+    assert all(payload[k] == [] for k in ('users', 'orders', 'sales', 'ranking'))
+    assert all('precio' not in p for p in payload['products'])
+    for method, path, body in [
+        ('post','/api/users',{'nombre':'Intruso','correo':'bad@example.com','password':password,'rol':'admin'}),
+        ('patch',f'/api/users/{context[4]}',{'rol':'cliente','activo':False}),
+        ('patch',f'/api/inventory/{uuid4()}',{'stock':1,'anterior':0,'motivo':'Bloqueado'}),
+        ('patch',f'/api/orders/{uuid4()}',{'estado':'enviado'}),
+        ('patch','/api/products/test/visibility',{'activo':False}),
+    ]:
+        assert getattr(client, method)(path,headers=ORIGIN,json=body).status_code == 403
+    assert sign_in(context).status_code == 200
+    warehouse_id = result.json()['id']
+    assert client.patch(f'/api/users/{warehouse_id}',headers=ORIGIN,json={'rol':'almacenista','activo':False}).status_code == 200
+    assert client.post('/api/login',headers=ORIGIN,json={'email':f'new-almacenista-{suffix}@example.com','password':password}).status_code == 401
+
+def test_storefront_simulated_purchase_visible_in_admin(context):
+    import importlib.util
+    import importlib
+    import sys
+    from pathlib import Path
+    from datetime import datetime, timezone
+    root = Path(__file__).resolve().parents[3] / 'Tienda Vicky' / 'Server' / 'app'
+    if not root.exists():
+        pytest.skip('Requiere el proyecto vecino Tienda Vicky')
+    spec = importlib.util.spec_from_file_location('vicky_store', root / '__init__.py', submodule_search_locations=[str(root)])
+    module = importlib.util.module_from_spec(spec)
+    sys.modules['vicky_store'] = module
+    spec.loader.exec_module(module)
+    store_module = importlib.import_module('vicky_store.main')
+    client, db, suffix, password, *_ = context
+    with TestClient(store_module.create_app(supplied_pool=TransactionPool(db))) as store:
+        headers = {'origin': os.getenv('APP_ORIGIN', 'http://localhost:5173')}
+        response = store.post('/api/auth/login',headers=headers,json={'email':f'cliente-{suffix}@example.com','password':password})
+        assert response.status_code == 200, response.text
+        card = {'token':'demo_visa_4242','holder':'Prueba simulada','month':12,'year':datetime.now(timezone.utc).year+1,'last4':'9999'}
+        saved = store.post('/api/cards',headers=headers,json=card)
+        assert saved.status_code == 201, saved.text
+        assert saved.json()['card']['last4'] == '9999'
+        variant = db.execute('''SELECT v.*,t.nombre talla,c.nombre color FROM variante_producto v
+            JOIN producto p ON p.id=v.id_producto JOIN talla t ON t.id=v.id_talla JOIN color c ON c.id=v.id_color
+            WHERE p.activo AND v.stock>0 ORDER BY v.sku LIMIT 1''').fetchone()
+        payload = {'items':[{'id':variant['id_producto'],'size':variant['talla'],'color':variant['color'],'quantity':1}],
+            'delivery':{'name':'Prueba simulada','email':'test@example.com','phone':'999999999','address':'Calle Prueba 123','city':'Lima','department':'Lima'},
+            'idempotencyKey':str(uuid4()),'paymentMethod':'tarjeta_prueba','savedCardId':saved.json()['card']['id']}
+        purchase = store.post('/api/orders',headers=headers,json=payload)
+        assert purchase.status_code == 201, purchase.text
+        order = purchase.json()['order']
+        assert order['estado'] == 'pagado'
+        retry = store.post('/api/orders',headers=headers,json=payload)
+        assert retry.json()['order']['id'] == order['id']
+        assert db.execute('SELECT stock FROM variante_producto WHERE id=%s',(variant['id'],)).fetchone()['stock'] == variant['stock']-1
+        assert db.execute('SELECT count(*) n FROM pago WHERE id_pedido=%s',(order['id'],)).fetchone()['n'] == 1
+        assert db.execute('SELECT 1 FROM venta WHERE id=%s',(order['id'],)).fetchone()
+        assert sign_in(context).status_code == 200
+        data = client.get('/api/data').json()
+        visible = next(o for o in data['orders'] if o['id'] == order['id'])
+        assert visible['pagos'][0]['proveedor'] == 'simulador'
+        assert visible['pagos'][0]['estado'] == 'confirmado'
+        assert all('contrasena_hash' not in u for u in data['users'])

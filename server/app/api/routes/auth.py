@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
-from app.api.dependencies import admin
+from app.api.dependencies import staff
 from app.db.connection import connection
 import secrets
 from app.schemas.auth import Login
@@ -16,12 +16,12 @@ def login(request: Request, data: Login, response: Response):
         stored = user['contrasena_hash'] if user else '0'*32 + ':' + '0'*128
         if not verify_password(data.password, stored) or not user:
             raise HTTPException(401, 'Correo o contraseña incorrectos.')
-        if user['rol'] != 'admin':
+        if user['rol'] not in ('admin', 'almacenista'):
             raise HTTPException(403, 'Esta cuenta no tiene acceso de administrador.')
         token = secrets.token_hex(32)
         db.execute("INSERT INTO sesion VALUES (%s,%s,now()+interval '8 hours')", (token_hash(token), user['id']))
     response.set_cookie(COOKIE, token, max_age=28800, httponly=True, secure=SECURE_COOKIES, samesite='strict', path='/api')
-    return {'nombre': user['nombre'], 'correo': user['correo']}
+    return {key: user[key] for key in ('id', 'nombre', 'correo', 'rol')}
 
 @router.post('/logout')
 def logout(request: Request, response: Response):
@@ -31,5 +31,5 @@ def logout(request: Request, response: Response):
     return {'ok': True}
 
 @router.get('/me')
-def me(user=Depends(admin)):
+def me(user=Depends(staff)):
     return user

@@ -8,6 +8,7 @@ import { Empty } from "../../Components/UI/Empty.jsx";
 
 export default function InventoryPage() {
   const {
+    user,
     products,
     inventory,
     lowStock,
@@ -71,7 +72,7 @@ export default function InventoryPage() {
                 <th>Stock actual</th>
                 <th>Mínimo</th>
                 <th>Estado</th>
-                <th>Ajustar</th>
+                {user.rol !== "almacenista" && <th>Ajustar</th>}
               </tr>
             </thead>
             <tbody>
@@ -118,7 +119,7 @@ export default function InventoryPage() {
                           : "Disponible"}
                     </Badge>
                   </td>
-                  <td>
+                  {user.rol !== "almacenista" && <td>
                     <button
                       className="icon-button"
                       aria-label={`Ajustar ${v.sku}`}
@@ -126,7 +127,7 @@ export default function InventoryPage() {
                     >
                       <Icon name="edit" />
                     </button>
-                  </td>
+                  </td>}
                 </tr>
               ))}
             </tbody>

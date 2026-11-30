@@ -57,7 +57,7 @@ export default function Header() {
         </button>
         <div className="profile">
           <strong>{user.nombre}</strong>
-          <small>{demo ? "Vista previa" : "Administrador"}</small>
+          <small>{demo ? "Vista previa" : user.rol === "almacenista" ? "Almacenista" : "Administrador"}</small>
         </div>
         <span className="avatar">
           <Icon name="user" />

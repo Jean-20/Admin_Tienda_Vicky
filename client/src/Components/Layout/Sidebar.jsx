@@ -3,15 +3,15 @@ import { navigation } from "../../Constants/navigation.js";
 import { Icon } from "../UI/Icon.jsx";
 
 export default function Sidebar() {
-  const { mobile, go, section, demo, data } = useAdmin();
+  const { mobile, go, section, demo, data, user } = useAdmin();
   return (
     <aside className={`sidebar ${mobile ? "open" : ""}`}>
       <a className="wordmark" href="#" onClick={() => go("Dashboard")}>
         vicky<span>EST. 2026</span>
       </a>
-      <div className="admin-label">● PANEL ADMIN</div>
+      <div className="admin-label">● PANEL {user.rol === "almacenista" ? "ALMACÉN" : "ADMIN"}</div>
       <nav aria-label="Navegación principal">
-        {navigation.map((n) => (
+        {navigation.filter((n) => user.rol !== "almacenista" || n === "Inventario").map((n) => (
           <button
             key={n}
             className={section === n ? "nav-active" : ""}

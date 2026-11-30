@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useAdmin } from "../../Hooks/useAdmin.js";
 import { Stat } from "../../Components/UI/Stat.jsx";
 import { Search } from "../../Components/UI/Search.jsx";
@@ -8,6 +9,7 @@ import { Empty } from "../../Components/UI/Empty.jsx";
 import { PanelTitle } from "../../Components/UI/PanelTitle.jsx";
 
 export default function UsersPage() {
+  const [creating, setCreating] = useState(false);
   const {
     users,
     query,
@@ -24,6 +26,24 @@ export default function UsersPage() {
   } = useAdmin();
   return (
     <>
+      <button className="primary" onClick={() => setCreating(!creating)}>{creating ? "Cerrar formulario" : "Nuevo usuario"}</button>
+      {creating && <section className="panel detail-panel">
+        <h2>Crear usuario</h2>
+        <form onSubmit={async (e) => {
+          e.preventDefault();
+          const payload = Object.fromEntries(new FormData(e.currentTarget));
+          const publicFields = {nombre: payload.nombre, correo: payload.correo, rol: payload.rol};
+          if (await mutate("/users", "POST", payload, (d) => ({...d, users: [{...publicFields, id: crypto.randomUUID(), activo: true, creado_en: new Date().toISOString()}, ...d.users]}))) setCreating(false);
+        }}>
+          <label>Nombre<input name="nombre" required minLength={2} maxLength={150} autoComplete="name" /></label>
+          <label>Correo<input name="correo" type="email" required autoComplete="email" /></label>
+          <label>Contraseña<input name="password" type="password" required minLength={8} maxLength={128} autoComplete="new-password" /></label>
+          <label>Rol<select name="rol" defaultValue="cliente"><option value="cliente">Cliente</option><option value="admin">Administrador</option><option value="almacenista">Almacenista</option></select></label>
+          <p>Administrador: acceso completo. Almacenista: solo consulta de stock.</p>
+          <button className="primary" disabled={busy}>Crear usuario</button>
+        </form>
+      </section>}
+
       <div className="stats three">
         <Stat
           label="Cuentas totales"
@@ -54,6 +74,7 @@ export default function UsersPage() {
           ["Todos"],
           ["cliente", "Clientes"],
           ["admin", "Administradores"],
+          ["almacenista", "Almacenistas"],
         ])}
       </div>
       <div className={`detail-grid ${selected ? "" : "no-detail"}`}>
@@ -86,7 +107,7 @@ export default function UsersPage() {
                     <td>{u.correo}</td>
                     <td>
                       <Badge tone={u.rol === "admin" ? "" : "neutral"}>
-                        {u.rol === "admin" ? "Administrador" : "Cliente"}
+                        {u.rol === "admin" ? "Administrador" : u.rol === "almacenista" ? "Almacenista" : "Cliente"}
                       </Badge>
                     </td>
                     <td>{u.activo ? "Activo" : "Desactivado"}</td>
@@ -154,6 +175,7 @@ export default function UsersPage() {
                 <select name="rol" defaultValue={selected.rol}>
                   <option value="cliente">Cliente</option>
                   <option value="admin">Administrador</option>
+                  <option value="almacenista">Almacenista</option>
                 </select>
               </label>
               <div className="order-box">

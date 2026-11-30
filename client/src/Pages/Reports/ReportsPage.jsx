@@ -58,7 +58,7 @@ export default function ReportsPage() {
           <PanelTitle title="Evolución de ventas por fecha">
             <Badge tone="neutral">{period}</Badge>
           </PanelTitle>
-          <p className="subtle">Ingresos confirmados en soles (PEN).</p>
+          <p className="subtle">Ingresos registrados en soles (PEN). Incluye las ventas simuladas de prueba.</p>
           <Chart sales={sales} />
         </section>
         <section className="panel">
